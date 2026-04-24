@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class jenis extends Model
 {
-    protected $Fillable = [
+    
+    protected $primaryKey = 'id_jenis';
+    protected $fillable = [
         'nama_jenis'
     ];
 }

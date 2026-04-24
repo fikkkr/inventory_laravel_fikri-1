@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 5000000,
                 'id_jenis' => 1
             ]);
-    
+
             barang::create([
                 'nama_barang' => 'Headphones',
                 'harga' => 2000,
@@ -39,11 +39,27 @@ class DatabaseSeeder extends Seeder
                 'id_jenis' => 1
             ]);
 
+            barang::create([
+                'nama_barang' => 'Smartwatch',
+                'harga' => 3000000,
+                'stok' => 8,
+                'id_jenis' => 1
+            ]);
+            barang::create([
+                'nama_barang' => 'kursi gaming',
+                'harga' => 4000000,
+                'stok' => 12,
+                'id_jenis' => 2
+            ]);
+            $this->jalan();
         }
         public function jalan(): void
     {
         jenis::create([
             'nama_jenis' => 'Elektronik'
+        ]);
+        jenis::create([
+            'nama_jenis' => 'Furniture'
         ]);
     }
 }

@@ -11,7 +11,7 @@ class BarangController extends Controller
      */
     public function bbarang()
     {
-        $barang = barang::all();
+        $barang = \App\Models\barang::with('jenis')->get();
         return view('home.barang.bbarang', compact('barang'));
     }
 
@@ -21,6 +21,11 @@ class BarangController extends Controller
     public function create()
     {
         //
+        $nama_barang = \App\Models\barang::all();
+        $id_jenis = \App\Models\jenis::all();
+        $harga = \App\Models\barang::all();
+        $stok = \App\Models\barang::all();
+        return view('home.barang.create', compact('nama_barang', 'id_jenis',     'harga', 'stok'));
     }
 
     /**
@@ -29,6 +34,8 @@ class BarangController extends Controller
     public function store(Request $request)
     {
         //
+        \App\Models\barang::create($request->all());
+        return redirect('/barang')->with('success', 'Barang berhasil ditambahkan.');
     }
 
     /**
@@ -45,14 +52,28 @@ class BarangController extends Controller
     public function edit(string $id)
     {
         //
+                $item = \App\Models\barang::find($id);
+                $id_jenis = \App\Models\jenis::all();
+                if (!$item) {
+                        return redirect('/barang')->with('error', 'Data tidak ditemukan!');
+                    }
+
+                return view('home.barang.edit', compact('item', 'id_jenis'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $item = \App\Models\barang::find($id);
+        
+        // Ambil data selain _token dan _method biar ga pusing men
+        $data = $request->except(['_token', '_method']);
+        
+        $item->update($data);
+        
+        return redirect('/barang')->with('success', 'Barang berhasil diupdate.');
     }
 
     /**
@@ -61,5 +82,11 @@ class BarangController extends Controller
     public function destroy(string $id)
     {
         //
+        \App\Models\barang::destroy($id);
+        $barang = \App\Models\barang::find($id);
+        if (!$barang) {
+            return redirect('/barang')->with('success', 'Barang berhasil dihapus.');
+            }
+            return redirect('/barang')->with('error', 'Data tidak berhasil dihapus!');
     }
 }

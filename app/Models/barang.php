@@ -6,10 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class barang extends Model
 {
-    protected $Fillable = [
+    protected $fillable = [
         'nama_barang',
+        'id_jenis',
         'harga',
-        'stok',
-        'id_jenis'
+        'stok'
     ];
+    
+    public function jenis()
+    {
+        
+        return $this->belongsTo(jenis::class, 'id_jenis', 'id_jenis');
+        }
 }

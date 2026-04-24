@@ -11,7 +11,7 @@ class JenisController extends Controller
      */
     public function jjenis()
     {
-        $jenis = jenis::all();
+        $jenis = \App\Models\jenis::all();
         return view('home.jenis.jjenis', compact('jenis'));
     }
 
@@ -21,6 +21,8 @@ class JenisController extends Controller
     public function create()
     {
         //
+        $nama_jenis = \App\Models\jenis::all();
+        return view('home.jenis.create', compact('nama_jenis'));
     }
 
     /**
@@ -29,6 +31,8 @@ class JenisController extends Controller
     public function store(Request $request)
     {
         //
+        \App\Models\jenis::create($request->all());
+        return redirect('/jenis')->with('success', 'Jenis barang berhasil ditambahkan.');
     }
 
     /**
@@ -42,24 +46,40 @@ class JenisController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(string $id_jenis)
     {
         //
+            $item = \App\Models\jenis::find($id_jenis);
+                    if (!$item) {
+                            return redirect('/jenis')->with('error', 'Data tidak ditemukan!');
+                        }
+                        return view('home.jenis.edit', compact('item'));
+
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id_jenis)
     {
         //
+        $item = \App\Models\jenis::find($id_jenis);
+        $data = $request->except(['_token', '_method']);
+        $item->update($data);
+        return redirect('/jenis')->with('success', 'Data berhasil diupdate!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id_jenis)
     {
         //
+        \App\Models\jenis::destroy($id_jenis);
+        $jenis = \App\Models\jenis::find($id_jenis);
+        if (!$jenis) {
+            return redirect('/jenis')->with('success', 'Data berhasil dihapus.');
+        }
+        return redirect('/jenis')->with('error', 'Data tidak berhasil dihapus!');   
     }
 }
