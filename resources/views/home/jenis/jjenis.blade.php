@@ -22,7 +22,7 @@
             <div class="card shadow">
                 <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">Daftar Jenis Barang</h4>
-                    <a href="">+ Tambah Data Jenis Barang</a>
+                    <a href="{{ url('/jenis/create') }}" class="btn btn-sm btn-light">+ Tambah Data Jenis Barang</a>
                 </div>
                 <div class="card-body">
                     <table class="table table-striped">

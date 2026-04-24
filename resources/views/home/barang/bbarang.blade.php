@@ -11,14 +11,14 @@
 <nav class="navbar navbar-expand-lg bg-dark navbar-dark"> <div class="container-fluid">
     <a class="navbar-brand" href="#">Inventory</a>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
+    <div class="navbar-nav">
         <a class="nav-link active" href="{{ url('/barang') }}">Barang</a>
         <a class="nav-link" href="{{ url('/jenis') }}">Jenis</a>
-      </div>
     </div>
-  </div>
+    </div>
+</div>
 </nav>
-     <div class="container mt-5">
+    <div class="container mt-5">
         <div class="card shadow">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <h4 class="mb-0">Daftar Inventaris Barang</h4>
@@ -43,7 +43,7 @@
                             <tr>
                                 <td>{{ $item->id }}</td>
                                 <td>{{ $item->nama_barang }}</td>
-                               <td>{{ $item->id_jenis }} ({{ $item->jenis->nama_jenis ?? 'Jenis Tidak Ditemukan' }})</td>
+                                <td>{{ $item->id_jenis }} ({{ $item->jenis->nama_jenis ?? 'Jenis Tidak Ditemukan' }})</td>
                                 <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
                                 <td>
                                     <span class=" text-dark">{{ $item->stok }}</span>
